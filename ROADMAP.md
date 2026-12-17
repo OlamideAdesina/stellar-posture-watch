@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-17T13:19Z (test: pin split_accepted boundary behaviour, 9.80)
+Last updated: 2026-12-17T13:21Z (test: pin encode_state boundary behaviour, 9.81)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -840,6 +840,13 @@ it is why this repository's value right now is the plumbing rather than the find
   fingerprint and an accept entry without one, plus representative fixture and mixed splits,
   asserting classification, order and non-mutation. Production code, escaping, and the hidden state
   comment are unchanged. **Issue:** #237.
+- [x] **9.81** Pin `encode_state` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_encode_state.py` calls `encode_state()` with empty findings,
+  a zero budget, a budget equal to, one below and one above the finding count, the default
+  `MAX_STATE_ENTRIES` budget, a payload at exactly and one byte over `MAX_MARKER_CHARS`, an
+  oversized set that shrinks by an eighth, unsorted input and hostile non-ASCII content, asserting
+  the exact encoded payload, omitted count, marker length and `decode_state` round-trip. Production
+  code, escaping, and the hidden state comment are unchanged. **Issue:** #238.
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -905,7 +912,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 73 | 74 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 74 | 75 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -914,6 +921,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-17T13:21Z | Add focused boundary unit tests for `render_report.encode_state` (#238) pinning empty and zero-budget inputs, the count and character budget edges, fingerprint ordering, hostile non-ASCII messages and `decode_state` round-trips, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.81 |
 | 2026-12-17T13:19Z | Add focused boundary unit tests for `render_report.split_accepted` (#237) pinning empty input, exact-`True` acceptance, ignored non-dict entries, cross-account and cross-rule fingerprint matching, duplicate handling and non-mutation plus a representative fixture split, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.80 |
 | 2026-12-17T13:18Z | Add focused boundary unit tests for `render_report.collect_findings` (#236) pinning the empty accounts, missing findings, message coercion, severity and fingerprint refusals, rule-id refusal and snapshot-id refusal boundaries plus a representative fixture, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.79 |
 | 2026-12-17T13:12Z | Add focused boundary unit tests for `render_report.read_report` (#235) pinning the empty, invalid-JSON, missing-field, non-array accounts, unreadable, exact and over 8 MiB limits and a representative fixture read, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.78 |
