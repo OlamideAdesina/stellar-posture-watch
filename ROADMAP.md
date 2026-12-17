@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-17T13:18Z (test: pin collect_findings boundary behaviour, 9.79)
+Last updated: 2026-12-17T13:19Z (test: pin split_accepted boundary behaviour, 9.80)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -833,6 +833,13 @@ it is why this repository's value right now is the plumbing rather than the find
   fingerprint, missing rule id), asserting the exact `Finding` projection or `Refused` message,
   plus a representative fixture report. Production code, escaping, and the hidden state comment
   are unchanged. **Issue:** #236.
+- [x] **9.80** Pin `split_accepted` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_split_accepted.py` calls `split_accepted()` with empty open
+  findings, no accounts, `accepted` values that are not exactly `True`, non-dict entries, a missing
+  `findings` key, cross-account and cross-rule matches, duplicate fingerprints, a `str()`-coerced
+  fingerprint and an accept entry without one, plus representative fixture and mixed splits,
+  asserting classification, order and non-mutation. Production code, escaping, and the hidden state
+  comment are unchanged. **Issue:** #237.
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -898,7 +905,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 72 | 73 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 73 | 74 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -907,6 +914,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-17T13:19Z | Add focused boundary unit tests for `render_report.split_accepted` (#237) pinning empty input, exact-`True` acceptance, ignored non-dict entries, cross-account and cross-rule fingerprint matching, duplicate handling and non-mutation plus a representative fixture split, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.80 |
 | 2026-12-17T13:18Z | Add focused boundary unit tests for `render_report.collect_findings` (#236) pinning the empty accounts, missing findings, message coercion, severity and fingerprint refusals, rule-id refusal and snapshot-id refusal boundaries plus a representative fixture, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.79 |
 | 2026-12-17T13:12Z | Add focused boundary unit tests for `render_report.read_report` (#235) pinning the empty, invalid-JSON, missing-field, non-array accounts, unreadable, exact and over 8 MiB limits and a representative fixture read, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.78 |
 | 2026-11-28T12:55Z | Replace unverified Run 1 (`132891045102` / ledger `65434172`) in `docs/MAINNET_RUN.md` and align 3.3/3.8 notes with a verified live `stellar-gauge check` mainnet run at ledger `65716863` (commit `3a2aad12088d61541c53fb33bcba4b40fa440b93`, `2026-11-28T12:53:16Z`, exit 0, 1 info finding) and explicitly document that `watch.yml` runs on testnet under D-03. | 3.3, 3.8 |
