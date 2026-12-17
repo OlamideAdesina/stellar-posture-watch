@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-09T22:40Z (ci: add the supply-chain malware scan gate)
+Last updated: 2026-12-17T13:03Z (test(render_report): pin read_report, collect_findings, split_accepted, encode_state boundaries)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -819,6 +819,30 @@ it is why this repository's value right now is the plumbing rather than the find
   a missing required field and a non-dict entry still return `None` (no previous state);
   `tests/test_state_validation.py` covers both raise paths, all None-returning paths, and second-
   entry validation. **Issue:** #58.
+- [x] **9.70** Pin `read_report` boundary behaviour in `scripts/render_report.py:112`.
+  Done-when: `tests/test_scripts_render_reportpy_read_report.py` exercises `read_report()` with
+  boundary inputs (missing file, empty file, over and exactly at the 8 MiB ceiling, invalid JSON,
+  non-object top level, each missing required field, non-array accounts) and a representative valid
+  report, asserting exact results and `Refused` messages with stdlib only and no network.
+  **Issue:** #235.
+- [x] **9.71** Pin `collect_findings` boundary behaviour in `scripts/render_report.py:135`.
+  Done-when: `tests/test_scripts_render_reportpy_collect_findings.py` exercises `collect_findings()`
+  with boundary inputs (empty accounts, missing or null findings, non-object account or finding,
+  missing snapshot id, unknown severity, invalid fingerprint, missing or empty rule id, second
+  account index) and a representative multi-account report including an accepted finding, asserting
+  exact findings and `Refused` messages with stdlib only and no network. **Issue:** #236.
+- [x] **9.72** Pin `split_accepted` boundary behaviour in `scripts/render_report.py:172`.
+  Done-when: `tests/test_scripts_render_reportpy_split_accepted.py` exercises `split_accepted()`
+  with boundary inputs (empty report and findings, missing or empty findings, accepted flag must be
+  boolean True, non-dict entries ignored, accepted entry without fingerprint, duplicate accepted
+  fingerprint) and a representative mixed report, asserting exact open and accepted lists in order
+  with stdlib only and no network. **Issue:** #237.
+- [x] **9.73** Pin `encode_state` boundary behaviour in `scripts/render_report.py:188`.
+  Done-when: `tests/test_scripts_render_reportpy_encode_state.py` exercises `encode_state()` with
+  boundary inputs (empty list, zero budget, budget one with fingerprint ordering, finding larger
+  than the marker budget, block shrink at the marker ceiling) and a representative finding list,
+  asserting exact encoded payloads, dropped counts and decoded entries with stdlib only and no
+  network. **Issue:** #238.
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -884,7 +908,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 70 | 71 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 74 | 75 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -893,6 +917,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-17T13:03Z | Tasks 9.70 to 9.73 close locally: added focused boundary and representative unit tests for `read_report`, `collect_findings`, `split_accepted`, and `encode_state` in `scripts/render_report.py` across four new stdlib-only test modules (`tests/test_scripts_render_reportpy_read_report.py`, `tests/test_scripts_render_reportpy_collect_findings.py`, `tests/test_scripts_render_reportpy_split_accepted.py`, `tests/test_scripts_render_reportpy_encode_state.py`), adding 32 test cases without touching production code, escaping, or the hidden state comment. | 9.70, 9.71, 9.72, 9.73 |
 | 2026-11-28T12:55Z | Replace unverified Run 1 (`132891045102` / ledger `65434172`) in `docs/MAINNET_RUN.md` and align 3.3/3.8 notes with a verified live `stellar-gauge check` mainnet run at ledger `65716863` (commit `3a2aad12088d61541c53fb33bcba4b40fa440b93`, `2026-11-28T12:53:16Z`, exit 0, 1 info finding) and explicitly document that `watch.yml` runs on testnet under D-03. | 3.3, 3.8 |
 | 2026-11-25 | Task 3.8 closes: record Tuesday 2026-11-10 scheduled run proof (Run 42826185995, Job 129863979977), verify fallback leave-alone path with no inputs context; earlier 65434172 note in `docs/MAINNET_RUN.md` superseded on 2026-11-28. | 3.8 |
 | 2026-11-25 | Merged dependabot PR #178: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the pinned tool and action versions move together. | none ticked |
